@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON BELLE — Moda Feminina</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:     #0a0608;
+  --s1:     #130c10;
+  --s2:     #1a1018;
+  --s3:     #221420;
+  --rose:   #c4556e;
+  --rose2:  #e07d92;
+  --ouro:   #c9a96e;
+  --ouro2:  #e8cc96;
+  --creme:  #f5ede8;
+  --muted:  #6b4d57;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--creme);overflow-x:hidden;}
+ul{list-style:none;}a{text-decoration:none;color:inherit;}img{display:block;}
+::-webkit-scrollbar{width:2px;}::-webkit-scrollbar-thumb{background:var(--rose);}
+
+/* ── HEADER ── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  height:70px;padding:0 60px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,6,8,.94);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(196,85,110,.1);transition:background .4s;
+}
+header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--rose),var(--ouro),transparent);}
+.brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:300;letter-spacing:8px;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--creme),var(--ouro2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+nav{display:flex;align-items:center;gap:32px;}
+nav a{
+  font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);transition:color .25s;position:relative;padding-bottom:3px;
+}
+nav a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--rose);transform:scaleX(0);transition:transform .3s;}
+nav a:hover,nav a.on{color:var(--creme);}
+nav a:hover::after,nav a.on::after{transform:scaleX(1);}
+.btn-hdr{
+  padding:10px 26px;border:1px solid rgba(196,85,110,.45);
+  color:var(--rose2);font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;
+  background:transparent;cursor:pointer;transition:background .3s,box-shadow .3s;
+}
+.btn-hdr:hover{background:rgba(196,85,110,.1);box-shadow:0 0 20px rgba(196,85,110,.2);}
+
+/* ── HERO ── */
+.hero{
+  height:100vh;min-height:680px;position:relative;
+  display:flex;align-items:flex-end;overflow:hidden;padding-bottom:90px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=85&auto=format&fit=crop') center 30%/cover no-repeat;
+  animation:zHero 14s ease-out forwards;
+}
+@keyframes zHero{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hero-over{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(10,6,8,.97) 28%,rgba(10,6,8,.55) 65%,rgba(10,6,8,.15) 100%),
+             linear-gradient(to top,rgba(10,6,8,.9) 0%,transparent 45%);
+}
+.hero-body{
+  position:relative;z-index:2;padding:0 80px;max-width:680px;
+  animation:fadeUp 1s ease .3s both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.kicker{
+  display:inline-flex;align-items:center;gap:14px;
+  font-size:10px;font-weight:600;letter-spacing:6px;text-transform:uppercase;
+  color:var(--ouro);margin-bottom:26px;
+}
+.kicker::before{content:'';width:40px;height:1px;background:var(--ouro);}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(64px,9vw,130px);
+  font-weight:300;line-height:.88;margin-bottom:28px;
+}
+.hero-title em{font-style:italic;background:linear-gradient(135deg,var(--rose),var(--rose2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{
+  font-size:15px;font-weight:300;color:rgba(245,237,232,.5);
+  line-height:1.85;margin-bottom:48px;max-width:420px;font-style:italic;
+}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-p{
+  display:inline-block;padding:16px 46px;
+  background:linear-gradient(135deg,var(--rose),var(--rose2));
+  color:#fff;font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;
+  border:none;cursor:pointer;
+  transition:filter .3s,transform .2s,box-shadow .3s;
+}
+.btn-p:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 16px 40px rgba(196,85,110,.4);}
+.btn-g{
+  display:inline-block;padding:15px 46px;background:transparent;color:var(--ouro);
+  border:1px solid rgba(201,169,110,.4);font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;cursor:pointer;
+  transition:background .3s,transform .2s;
+}
+.btn-g:hover{background:rgba(201,169,110,.08);transform:translateY(-2px);}
+.hero-scroll{position:absolute;bottom:40px;right:70px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);}
+.hero-scroll::after{content:'';width:1px;height:60px;background:linear-gradient(to bottom,var(--rose),transparent);animation:sc 2s ease-in-out infinite;}
+@keyframes sc{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── LABELS ── */
+.sec-label{display:inline-flex;align-items:center;gap:12px;font-size:10px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--ouro);margin-bottom:18px;}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--ouro);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.92;margin-bottom:22px;}
+.sec-title em{font-style:italic;color:var(--rose2);}
+.sec-title strong{font-weight:700;background:linear-gradient(90deg,var(--rose),var(--rose2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+/* ── SOBRE ── */
+.sobre{display:grid;grid-template-columns:1fr 1fr;background:var(--s1);}
+.sobre-txt{padding:100px 80px;display:flex;flex-direction:column;justify-content:center;}
+.sobre-body{color:rgba(245,237,232,.45);font-size:16px;line-height:2;font-weight:300;font-style:italic;margin-bottom:36px;}
+.sobre-stats{display:flex;gap:40px;flex-wrap:wrap;}
+.a-stat p:first-child{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;background:linear-gradient(90deg,var(--rose),var(--ouro));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:4px;}
+.a-stat p:last-child{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:500;}
+.sobre-img{overflow:hidden;position:relative;min-height:560px;background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop') center/cover no-repeat;}
+.sobre-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--s1) 0%,rgba(19,12,16,.2) 50%,transparent 100%);}
+
+/* ── STATS BAND ── */
+.stats-band{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--s2);border-top:1px solid rgba(196,85,110,.2);border-bottom:1px solid rgba(196,85,110,.2);}
+.stat{background:rgba(10,6,8,.7);padding:54px 30px;text-align:center;transition:background .3s;}
+.stat:hover{background:rgba(196,85,110,.06);}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:58px;font-weight:300;background:linear-gradient(135deg,var(--rose2),var(--ouro2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:10px;}
+.stat-l{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,237,232,.3);font-weight:500;}
+
+/* ── COLEÇÃO ── */
+.colecao{padding:100px 60px;background:var(--bg);}
+.sec-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+.prod-card{background:var(--s1);overflow:hidden;cursor:pointer;transition:transform .35s;position:relative;}
+.prod-card:hover{transform:translateY(-6px);z-index:2;}
+.prod-img{position:relative;overflow:hidden;aspect-ratio:2/3;}
+.prod-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .7s,filter .4s;filter:brightness(.8) saturate(.9);}
+.prod-card:hover .prod-img img{transform:scale(1.07);filter:brightness(.95) saturate(1.05);}
+.prod-tag{position:absolute;top:16px;left:16px;z-index:3;font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:5px 14px;}
+.tag-new{background:var(--rose);color:#fff;}
+.tag-lim{background:var(--ouro);color:#0a0608;}
+.tag-sale{background:#fff;color:#0a0608;}
+.prod-wish{position:absolute;top:14px;right:14px;z-index:3;width:34px;height:34px;background:rgba(10,6,8,.7);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:1px solid rgba(196,85,110,.2);transition:background .25s,transform .2s;}
+.prod-wish:hover{background:rgba(196,85,110,.2);transform:scale(1.1);}
+.prod-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,6,8,.96) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;z-index:1;}
+.prod-cat{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);font-weight:600;margin-bottom:6px;}
+.prod-name-ov{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;}
+.prod-quick{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;}
+.prod-card:hover .prod-quick{opacity:1;}
+.prod-body{padding:20px 22px;background:var(--s2);}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;margin-bottom:4px;}
+.prod-desc-sm{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5;font-weight:300;}
+.prod-foot{display:flex;justify-content:space-between;align-items:center;}
+.prod-price{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--rose2);}
+.prod-price-old{font-size:12px;color:var(--muted);text-decoration:line-through;font-weight:300;}
+.btn-add{background:transparent;border:1px solid rgba(196,85,110,.3);color:var(--rose2);padding:8px 18px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .25s,box-shadow .25s;}
+.btn-add:hover{background:rgba(196,85,110,.1);box-shadow:0 0 18px rgba(196,85,110,.2);}
+
+/* ── VÍDEO ── */
+.video-sec{background:var(--s1);padding:100px 80px;position:relative;overflow:hidden;}
+.video-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(196,85,110,.05) 0%,transparent 70%);pointer-events:none;}
+.video-wrap{
+  position:relative;width:100%;max-width:1100px;margin:54px auto 0;
+  aspect-ratio:16/9;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.8);
+}
+.video-wrap::before{content:'';position:absolute;inset:-2px;z-index:-1;background:linear-gradient(135deg,var(--rose),var(--ouro),var(--rose2));}
+.video-wrap iframe{width:100%;height:100%;border:none;display:block;}
+.video-caption{text-align:center;margin-top:26px;color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase;}
+.video-caption strong{color:var(--rose2);}
+
+/* ── FEATURES ── */
+.features{background:var(--s1);padding:100px 80px;}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:60px;}
+.feat{background:var(--bg);padding:44px 36px;position:relative;overflow:hidden;transition:background .3s,transform .3s;}
+.feat:hover{background:var(--s2);transform:translateY(-4px);}
+.feat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,var(--rose),var(--ouro));transform:scaleX(0);transition:transform .4s;}
+.feat:hover::after{transform:scaleX(1);}
+.feat-icon{font-size:38px;margin-bottom:18px;}
+.feat-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:12px;}
+.feat-body{color:rgba(245,237,232,.38);font-size:14px;line-height:1.8;font-weight:300;}
+
+/* ── LOCALIZAÇÃO ── */
+.location{padding:100px 80px;background:var(--bg);}
+.loc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:54px;align-items:stretch;}
+.map-frame{position:relative;min-height:520px;overflow:hidden;}
+.map-frame::after{content:'';position:absolute;inset:0;border:1px solid rgba(196,85,110,.2);pointer-events:none;z-index:2;}
+.map-frame::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,var(--rose),var(--ouro));z-index:3;}
+.map-frame iframe{width:100%;height:100%;min-height:520px;border:none;display:block;filter:grayscale(50%) sepia(20%) brightness(.75) contrast(1.1);}
+.loc-cards{display:flex;flex-direction:column;gap:3px;}
+.loc-card{background:var(--s1);padding:32px 38px;border-left:2px solid var(--rose);transition:background .3s;}
+.loc-card:hover{background:var(--s2);}
+.loc-lbl{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--ouro);font-weight:600;margin-bottom:12px;}
+.loc-card h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin-bottom:10px;}
+.loc-card p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:14px;font-weight:300;}
+.loc-meta{display:flex;gap:22px;flex-wrap:wrap;}
+.loc-meta span{font-size:13px;color:rgba(245,237,232,.5);}
+.loc-meta strong{color:var(--creme);}
+.loc-dark{background:linear-gradient(135deg,rgba(196,85,110,.8),rgba(201,169,110,.6));padding:32px 38px;}
+.loc-dark h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:#fff;margin-bottom:16px;}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;}
+.hours div p:first-child{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:2px;}
+.hours div p:last-child{font-size:14px;color:#fff;font-weight:500;}
+
+/* ── CONTATO ── */
+.contato{padding:100px 80px;background:var(--s1);}
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:60px;}
+.contato-info{display:flex;flex-direction:column;gap:3px;}
+.c-card{background:var(--bg);padding:28px 34px;border-left:2px solid var(--rose);transition:background .3s,transform .2s;}
+.c-card:hover{background:var(--s2);transform:translateX(4px);}
+.c-lbl{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--ouro);font-weight:600;margin-bottom:10px;}
+.c-card h3{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;margin-bottom:6px;}
+.c-card p,.c-card a{color:var(--muted);font-size:14px;line-height:1.75;font-weight:300;transition:color .25s;}
+.c-card a:hover{color:var(--rose2);}
+.c-social{background:var(--bg);padding:28px 34px;border-left:2px solid var(--rose);}
+.c-social h3{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;margin-bottom:16px;}
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.soc-link{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s1);border:1px solid rgba(196,85,110,.1);transition:border-color .25s,background .25s;cursor:pointer;}
+.soc-link:hover{border-color:var(--rose);background:var(--s2);}
+.soc-icon{font-size:18px;flex-shrink:0;}
+.soc-label{font-size:12px;font-weight:600;color:var(--creme);display:block;}
+.soc-handle{font-size:11px;color:var(--muted);font-weight:300;}
+.contato-form{background:var(--bg);padding:44px 48px;}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;margin-bottom:6px;}
+.form-title em{font-style:italic;color:var(--rose2);}
+.form-sub{color:var(--muted);font-size:14px;margin-bottom:28px;line-height:1.7;font-weight:300;}
+.cform{display:flex;flex-direction:column;gap:18px;}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.fgrp{display:flex;flex-direction:column;gap:7px;}
+.flabel{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);font-weight:600;}
+.finput{background:rgba(255,255,255,.02);border:none;border-bottom:1px solid rgba(196,85,110,.2);color:var(--creme);padding:13px 4px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:300;outline:none;transition:border-color .3s;}
+.finput:focus{border-bottom-color:var(--rose);}
+.finput::placeholder{color:rgba(107,77,87,.6);}
+.fselect{appearance:none;background:transparent;border:none;border-bottom:1px solid rgba(196,85,110,.2);color:var(--creme);padding:13px 4px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:300;outline:none;cursor:pointer;transition:border-color .3s;}
+.fselect:focus{border-bottom-color:var(--rose);}
+.fselect option{background:var(--s2);}
+textarea.finput{resize:vertical;min-height:110px;border:1px solid rgba(196,85,110,.15);padding:13px 14px;}
+textarea.finput:focus{border-color:var(--rose);}
+.btn-enviar{background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;border:none;padding:16px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;cursor:pointer;transition:filter .25s,transform .2s,box-shadow .25s;margin-top:6px;}
+.btn-enviar:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 14px 40px rgba(196,85,110,.35);}
+
+/* ── NEWSLETTER ── */
+.newsletter{padding:90px;background:var(--s2);text-align:center;position:relative;overflow:hidden;}
+.newsletter::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:300px;background:radial-gradient(ellipse,rgba(196,85,110,.07) 0%,transparent 70%);pointer-events:none;}
+.nl-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,60px);font-weight:300;margin-bottom:14px;}
+.nl-title em{font-style:italic;color:var(--rose2);}
+.nl-sub{color:rgba(245,237,232,.45);font-size:15px;margin-bottom:38px;font-weight:300;font-style:italic;}
+.nl-form{display:flex;max-width:480px;margin:0 auto;}
+.nl-input{flex:1;background:rgba(255,255,255,.03);border:1px solid rgba(196,85,110,.2);border-right:none;color:var(--creme);padding:16px 20px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:300;outline:none;transition:border-color .3s;}
+.nl-input:focus{border-color:var(--rose);}
+.nl-input::placeholder{color:var(--muted);}
+.nl-btn{padding:16px 28px;background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;border:none;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:filter .3s;white-space:nowrap;}
+.nl-btn:hover{filter:brightness(1.15);}
+
+/* ── FOOTER ── */
+footer{background:#060304;padding:70px 80px 28px;border-top:1px solid rgba(196,85,110,.1);position:relative;}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--rose),var(--ouro),transparent);}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:50px;}
+.ft-brand{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;letter-spacing:6px;text-transform:uppercase;margin-bottom:18px;background:linear-gradient(90deg,var(--creme),var(--ouro2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ft-desc{color:var(--muted);font-size:13px;line-height:1.9;max-width:240px;font-weight:300;font-style:italic;}
+.ft-ht{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--ouro);font-weight:600;margin-bottom:18px;}
+.ft-links li{margin-bottom:11px;}
+.ft-links a{color:var(--muted);font-size:13px;font-weight:300;transition:color .25s;}
+.ft-links a:hover{color:var(--creme);}
+.ft-bot{border-top:1px solid rgba(196,85,110,.08);padding-top:28px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:300;}
+
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;background:rgba(10,6,8,.92);z-index:9000;align-items:center;justify-content:center;backdrop-filter:blur(14px);}
+.modal.on{display:flex;}
+.modal-box{background:var(--s2);padding:54px 64px;text-align:center;max-width:440px;border:1px solid rgba(196,85,110,.2);animation:pop .35s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-ico{font-size:50px;margin-bottom:18px;}
+.modal-t{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;margin-bottom:12px;color:var(--rose2);}
+.modal-p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:28px;font-weight:300;font-style:italic;}
+.modal-close{background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;border:none;padding:14px 40px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:11px;letter-spacing:4px;text-transform:uppercase;cursor:pointer;transition:filter .2s;}
+.modal-close:hover{filter:brightness(1.1);}
+
+/* TOAST */
+.toast{position:fixed;bottom:36px;right:36px;z-index:9001;background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;padding:14px 28px;font-weight:500;font-size:12px;letter-spacing:2px;text-transform:uppercase;pointer-events:none;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s;}
+.toast.on{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  header{padding:0 20px;}nav{display:none;}
+  .hero-body{padding:0 24px;}
+  .sobre{grid-template-columns:1fr;}.sobre-img{min-height:300px;}
+  .stats-band{grid-template-columns:1fr 1fr;}
+  .colecao,.video-sec,.features,.location,.contato{padding:60px 20px;}
+  .prod-grid{grid-template-columns:1fr 1fr;}
+  .features-grid{grid-template-columns:1fr;}
+  .loc-wrap,.contato-grid{grid-template-columns:1fr;}
+  .frow2{grid-template-columns:1fr;}
+  .social-grid{grid-template-columns:1fr;}
+  .newsletter{padding:60px 20px;}.nl-form{flex-direction:column;}
+  footer{padding:50px 20px 20px;}.ft{grid-template-columns:1fr 1fr;gap:36px;}
+  .sec-header{flex-direction:column;align-items:flex-start;gap:10px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="brand">Maison Belle</div>
+  <nav>
+    <a href="#sobre" class="on">Sobre</a>
+    <a href="#colecao">Coleção</a>
+    <a href="#video">Lookbook</a>
+    <a href="#lojas">Lojas</a>
+    <a href="#contato">Contato</a>
+    <a href="#colecao" class="btn-hdr">Comprar</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-over"></div>
+  <div class="hero-body">
+    <p class="kicker">Nova Coleção Verão 2025</p>
+    <h1 class="hero-title">A MODA<br>QUE TE<br><em>Define.</em></h1>
+    <p class="hero-sub">"Cada peça é um manifesto. Cada look, uma declaração. Vista o que você sente."</p>
+    <div class="hero-btns">
+      <a href="#colecao" class="btn-p">Ver Coleção</a>
+      <a href="#video" class="btn-g">Ver Lookbook</a>
+    </div>
+  </div>
+  <span class="hero-scroll">descer</span>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-txt">
+    <p class="sec-label">Nossa Essência</p>
+    <h2 class="sec-title">Elegância<br>Sem <em>Esforço.</em></h2>
+    <p class="sobre-body">A Maison Belle nasceu do desejo de criar moda feminina que respeita quem veste. Cada coleção é pensada com cuidado: tecidos nobres, silhuetas que abraçam, cores que falam. Acreditamos que estilo verdadeiro é aquele que surge de dentro.</p>
+    <div class="sobre-stats">
+      <div class="a-stat"><p>12+</p><p>Anos de Moda</p></div>
+      <div class="a-stat"><p>320+</p><p>Peças / Coleção</p></div>
+      <div class="a-stat"><p>50mil+</p><p>Clientes</p></div>
+    </div>
+  </div>
+  <div class="sobre-img"></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat"><p class="stat-n">12+</p><p class="stat-l">Anos no Mercado</p></div>
+  <div class="stat"><p class="stat-n">4</p><p class="stat-l">Coleções por Ano</p></div>
+  <div class="stat"><p class="stat-n">50mil</p><p class="stat-l">Clientes Fiéis</p></div>
+  <div class="stat"><p class="stat-n">8</p><p class="stat-l">Lojas no Brasil</p></div>
+</div>
+
+<!-- COLEÇÃO -->
+<section class="colecao" id="colecao">
+  <div class="sec-header">
+    <div>
+      <p class="sec-label">Verão 2025</p>
+      <h2 class="sec-title">Nossa<br><strong>Coleção</strong></h2>
+    </div>
+    <p style="color:var(--muted);font-size:13px;max-width:180px;text-align:right;line-height:1.7;font-weight:300;font-style:italic;">Peças exclusivas para cada momento</p>
+  </div>
+  <ul class="prod-grid">
+
+    <li class="prod-card">
+      <div class="prod-img">
+        <span class="prod-tag tag-new">Novo</span>
+        <span class="prod-wish">♡</span>
+        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&q=80&auto=format&fit=crop" alt="Vestido Midi Seda"
+             onerror="this.src='https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&q=80&auto=format&fit=crop';this.onerror=null">
+        <div class="prod-overlay">
+          <p class="prod-cat">Vestidos</p>
+          <h3 class="prod-name-ov">Vestido Midi Seda</h3>
+        </div>
+        <div class="prod-quick"><button class="btn-add" onclick="addCart('Vestido Midi Seda')">+ Sacola</button></div>
+      </div>
+      <div class="prod-body">
+        <h2 class="prod-name">Vestido Midi Seda</h2>
+        <p class="prod-desc-sm">100% Seda lavável · Decote em V · 3 cores</p>
+        <div class="prod-foot"><span class="prod-price">R$ 890,00</span><button class="btn-add" onclick="addCart('Vestido Midi Seda')">Comprar</button></div>
+      </div>
+    </li>
+
+    <li class="prod-card">
+      <div class="prod-img">
+        <span class="prod-tag tag-lim">Limited</span>
+        <span class="prod-wish">♡</span>
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80&auto=format&fit=crop" alt="Blazer Alfaiataria"
+             onerror="this.src='https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&q=80&auto=format&fit=crop';this.onerror=null">
+        <div class="prod-overlay">
+          <p class="prod-cat">Blazers</p>
+          <h3 class="prod-name-ov">Blazer Alfaiataria</h3>
+        </div>
+        <div class="prod-quick"><button class="btn-add" onclick="addCart('Blazer Alfaiataria')">+ Sacola</button></div>
+      </div>
+      <div class="prod-body">
+        <h2 class="prod-name">Blazer Alfaiataria</h2>
+        <p class="prod-desc-sm">Lã virgem italiana · Ombro estruturado · 2 cores</p>
+        <div class="prod-foot"><span class="prod-price">R$ 1.290,00</span><button class="btn-add" onclick="addCart('Blazer Alfaiataria')">Comprar</button></div>
+      </div>
+    </li>
+
+    <li class="prod-card">
+      <div class="prod-img">
+        <span class="prod-tag tag-sale">-30%</span>
+        <span class="prod-wish">♡</span>
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&q=80&auto=format&fit=crop" alt="Trench Coat Premium"
+             onerror="this.src='https://images.unsplash.com/photo-1544441893-675973e31985?w=400&q=80&auto=format&fit=crop';this.onerror=null">
+        <div class="prod-overlay">
+          <p class="prod-cat">Casacos</p>
+          <h3 class="prod-name-ov">Trench Coat Premium</h3>
+        </div>
+        <div class="prod-quick"><button class="btn-add" onclick="addCart('Trench Coat Premium')">+ Sacola</button></div>
+      </div>
+      <div class="prod-body">
+        <h2 class="prod-name">Trench Coat Premium</h2>
+        <p class="prod-desc-sm">Gabardine impermeável · Cinto removível · 2 cores</p>
+        <div class="prod-foot">
+          <div><p class="prod-price">R$ 1.320,00</p><p class="prod-price-old">R$ 1.890,00</p></div>
+          <button class="btn-add" onclick="addCart('Trench Coat Premium')">Comprar</button>
+        </div>
+      </div>
+    </li>
+
+    <li class="prod-card">
+      <div class="prod-img">
+        <span class="prod-tag tag-new">✦ Top</span>
+        <span class="prod-wish">♡</span>
+        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&q=80&auto=format&fit=crop" alt="Calça Wide Leg"
+             onerror="this.src='https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=400&q=80&auto=format&fit=crop';this.onerror=null">
+        <div class="prod-overlay">
+          <p class="prod-cat">Calças</p>
+          <h3 class="prod-name-ov">Calça Wide Leg</h3>
+        </div>
+        <div class="prod-quick"><button class="btn-add" onclick="addCart('Calça Wide Leg')">+ Sacola</button></div>
+      </div>
+      <div class="prod-body">
+        <h2 class="prod-name">Calça Wide Leg</h2>
+        <p class="prod-desc-sm">Crepe de viscose · Cintura alta · 3 cores</p>
+        <div class="prod-foot"><span class="prod-price">R$ 490,00</span><button class="btn-add" onclick="addCart('Calça Wide Leg')">Comprar</button></div>
+      </div>
+    </li>
+
+  </ul>
+</section>
+
+<!-- VÍDEO — YouTube oficial Vogue World Paris 2024 -->
+<section class="video-sec" id="video">
+  <p class="sec-label">Lookbook & Estilo</p>
+  <h2 class="sec-title">Vista-se<br><em>com Alma.</em></h2>
+  <div class="video-wrap">
+    <iframe
+      src="https://www.youtube.com/embed/4eKRFeWdhYQ?rel=0&modestbranding=1&color=white"
+      title="Maison Belle — Lookbook Moda Feminina"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <p class="video-caption">Maison Belle · <strong>Lookbook Verão 2025</strong> · Moda Feminina</p>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="diferenciais">
+  <p class="sec-label">Por Que Maison Belle</p>
+  <h2 class="sec-title">Nossos<br><em>Valores.</em></h2>
+  <div class="features-grid">
+    <div class="feat"><div class="feat-icon">🪡</div><h3 class="feat-title">Tecidos Nobres</h3><p class="feat-body">Seda, lã italiana, crepe de viscose e algodão egípcio. Cada toque é uma experiência sensorial única.</p></div>
+    <div class="feat"><div class="feat-icon">✂️</div><h3 class="feat-title">Feito com Cuidado</h3><p class="feat-body">Mais de 40 etapas de costura. Artesãs brasileiras que transformam tecido em arte vestível.</p></div>
+    <div class="feat"><div class="feat-icon">🌿</div><h3 class="feat-title">Moda Consciente</h3><p class="feat-body">Produção sustentável, tingimento natural e embalagens 100% recicláveis. Beleza que respeita o planeta.</p></div>
+    <div class="feat"><div class="feat-icon">♻️</div><h3 class="feat-title">Programa de Troca</h3><p class="feat-body">Devolveu uma peça Maison Belle usada? Ganhe desconto na próxima compra. Moda circular é o futuro.</p></div>
+    <div class="feat"><div class="feat-icon">📦</div><h3 class="feat-title">Entrega Premium</h3><p class="feat-body">Frete grátis acima de R$ 499. Embalagem presente com papel de seda, lacre e cartão personalizado.</p></div>
+    <div class="feat"><div class="feat-icon">💳</div><h3 class="feat-title">Parcele em 12x</h3><p class="feat-body">12x sem juros no cartão. Boleto com 8% de desconto. PIX com entrega expressa no mesmo dia.</p></div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="location" id="lojas">
+  <p class="sec-label">Venha nos Visitar</p>
+  <h2 class="sec-title">Nossas<br><em>Boutiques</em></h2>
+  <div class="loc-wrap">
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1!2d-46.6671!3d-23.5646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sOscar%20Freire%20-%20Jardins%2C%20S%C3%A3o%20Paulo!5e0!3m2!1spt-BR!2sbr!4v1710000000000!5m2!1spt-BR!2sbr"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Maison Belle Jardins São Paulo">
+      </iframe>
+    </div>
+    <div class="loc-cards">
+      <div class="loc-card">
+        <p class="loc-lbl">📍 Boutique Principal</p>
+        <h3>Maison Belle Jardins</h3>
+        <p>Rua Oscar Freire, 900<br>Jardins — São Paulo, SP<br>CEP 01426-001</p>
+        <div class="loc-meta"><span>📞 <strong>(11) 3063-7700</strong></span><span>🌐 <strong>maisonbelle.com.br</strong></span></div>
+      </div>
+      <div class="loc-card">
+        <p class="loc-lbl">📍 Boutique Rio de Janeiro</p>
+        <h3>Maison Belle Leblon</h3>
+        <p>Rua Dias Ferreira, 417<br>Leblon — Rio de Janeiro, RJ<br>CEP 22431-050</p>
+        <div class="loc-meta"><span>📞 <strong>(21) 2512-8800</strong></span><span>🌐 <strong>maisonbelle.com.br</strong></span></div>
+      </div>
+      <div class="loc-dark">
+        <h3>Horários de Atendimento</h3>
+        <div class="hours">
+          <div><p>Segunda a Sexta</p><p>10h às 20h</p></div>
+          <div><p>Sábado</p><p>10h às 19h</p></div>
+          <div><p>Domingo</p><p>12h às 18h</p></div>
+          <div><p>Feriados</p><p>12h às 17h</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <p class="sec-label">Atendimento</p>
+  <h2 class="sec-title">Fale com<br><em>a Maison.</em></h2>
+  <div class="contato-grid">
+    <div class="contato-info">
+      <div class="c-card"><p class="c-lbl">📞 Telefone</p><h3>Central de Atendimento</h3><p><a href="tel:08008018080">0800 801 8080</a> (gratuito)<br>Seg–Sex 9h–20h · Sáb 10h–18h</p></div>
+      <div class="c-card"><p class="c-lbl">✉️ E-mail</p><h3>Suporte por E-mail</h3><p><a href="/cdn-cgi/l/email-protection#f7989eb79a969e84989995929b9b92d994989ad99585"><span class="__cf_email__" data-cfemail="fd9294bd909c948e92939f98919198d39e9290d39f8f">[email&#160;protected]</span></a><br>Resposta em até 24 horas úteis</p></div>
+      <div class="c-card"><p class="c-lbl">💬 WhatsApp</p><h3>Chat Exclusivo</h3><p><a href="#">(11) 99401-7700</a><br>Seg–Sáb 9h às 21h</p></div>
+      <div class="c-card"><p class="c-lbl">📱 App Maison Belle</p><h3>Experimente Virtualmente</h3><p>Prove looks com IA de moda.<br><a href="#">App Store</a> · <a href="#">Google Play</a></p></div>
+      <div class="c-social">
+        <h3>Redes Sociais</h3>
+        <div class="social-grid">
+          <a class="soc-link" href="https://instagram.com" target="_blank"><span class="soc-icon">📸</span><div><span class="soc-label">Instagram</span><span class="soc-handle">@maisonbelle</span></div></a>
+          <a class="soc-link" href="https://pinterest.com" target="_blank"><span class="soc-icon">📌</span><div><span class="soc-label">Pinterest</span><span class="soc-handle">Maison Belle</span></div></a>
+          <a class="soc-link" href="https://tiktok.com" target="_blank"><span class="soc-icon">🎵</span><div><span class="soc-label">TikTok</span><span class="soc-handle">@maisonbelle</span></div></a>
+          <a class="soc-link" href="https://youtube.com" target="_blank"><span class="soc-icon">▶️</span><div><span class="soc-label">YouTube</span><span class="soc-handle">Maison Belle TV</span></div></a>
+          <a class="soc-link" href="https://facebook.com" target="_blank"><span class="soc-icon">📘</span><div><span class="soc-label">Facebook</span><span class="soc-handle">/maisonbelle</span></div></a>
+          <a class="soc-link" href="#" target="_blank"><span class="soc-icon">💬</span><div><span class="soc-label">WhatsApp</span><span class="soc-handle">Atendimento</span></div></a>
+        </div>
+      </div>
+    </div>
+    <div class="contato-form">
+      <h3 class="form-title">Envie uma <em>Mensagem</em></h3>
+      <p class="form-sub">Dúvidas sobre tamanhos, trocas, disponibilidade ou quer agendar uma consultoria de estilo? Estamos aqui.</p>
+      <form class="cform" onsubmit="enviarContato(event)">
+        <div class="frow2">
+          <div class="fgrp"><label class="flabel">Nome</label><input type="text" class="finput" placeholder="Seu nome" required></div>
+          <div class="fgrp"><label class="flabel">Sobrenome</label><input type="text" class="finput" placeholder="Sobrenome" required></div>
+        </div>
+        <div class="fgrp"><label class="flabel">E-mail</label><input type="email" class="finput" placeholder="seu@email.com" required></div>
+        <div class="fgrp"><label class="flabel">WhatsApp</label><input type="tel" class="finput" placeholder="(11) 99999-0000"></div>
+        <div class="fgrp">
+          <label class="flabel">Assunto</label>
+          <select class="finput fselect">
+            <option value="">Selecione o assunto</option>
+            <option>Dúvida sobre produto</option>
+            <option>Tabela de tamanhos</option>
+            <option>Troca ou devolução</option>
+            <option>Rastreio de pedido</option>
+            <option>Consultoria de estilo</option>
+            <option>Encomenda personalizada</option>
+            <option>Parceria / Imprensa</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="fgrp"><label class="flabel">Mensagem</label><textarea class="finput" placeholder="Como podemos te ajudar?"></textarea></div>
+        <button type="submit" class="btn-enviar">Enviar Mensagem</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <p class="sec-label" style="justify-content:center;">Clube Maison Belle</p>
+  <h2 class="nl-title">Fique por <em>Dentro</em></h2>
+  <p class="nl-sub">"Receba lançamentos, dicas de estilo e ofertas exclusivas antes de todo mundo."</p>
+  <div class="nl-form">
+    <input type="email" class="nl-input" placeholder="seu@email.com">
+    <button class="nl-btn" onclick="signUp()">Assinar</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <p class="ft-brand">Maison Belle</p>
+      <p class="ft-desc">"Moda que respeita quem veste. Cada peça, uma história. Cada look, uma escolha."</p>
+    </div>
+    <div>
+      <p class="ft-ht">Coleção</p>
+      <ul class="ft-links">
+        <li><a href="#colecao">Vestidos</a></li>
+        <li><a href="#colecao">Blazers</a></li>
+        <li><a href="#colecao">Calças</a></li>
+        <li><a href="#colecao">Casacos</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ft-ht">A Marca</p>
+      <ul class="ft-links">
+        <li><a href="#sobre">Nossa História</a></li>
+        <li><a href="#diferenciais">Sustentabilidade</a></li>
+        <li><a href="#">Imprensa</a></li>
+        <li><a href="#">Carreiras</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ft-ht">Ajuda</p>
+      <ul class="ft-links">
+        <li><a href="#contato">Fale Conosco</a></li>
+        <li><a href="#lojas">Nossas Lojas</a></li>
+        <li><a href="#">Trocas</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2025 Maison Belle Moda Feminina. Todos os direitos reservados.</span>
+    <span>Privacidade · Termos · Moda Consciente 🌿</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-ico">🛍️</div>
+    <h3 class="modal-t" id="modal-t">Adicionado!</h3>
+    <p class="modal-p" id="modal-msg">Produto adicionado à sua sacola.</p>
+    <button class="modal-close" onclick="closeModal()">Continuar</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('hdr').style.background=
+    window.scrollY>60?'rgba(10,6,8,1)':'rgba(10,6,8,.94)';
+});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+const secs=['sobre','colecao','video','lojas','contato'];
+window.addEventListener('scroll',()=>{
+  secs.forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    const rect=el.getBoundingClientRect();
+    const lk=document.querySelector(`nav a[href="#${id}"]`);
+    if(lk){if(rect.top<200&&rect.bottom>0)lk.classList.add('on');else lk.classList.remove('on');}
+  });
+});
+document.querySelectorAll('.prod-wish').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const liked=btn.textContent==='♥';
+    btn.textContent=liked?'♡':'♥';
+    btn.style.color=liked?'':'#e07d92';
+    if(!liked){const t=document.getElementById('toast');t.textContent='♥ Adicionado aos favoritos';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2500);}
+  });
+});
+function addCart(nome){
+  document.getElementById('modal-t').textContent='Adicionado! 🛍️';
+  document.getElementById('modal-msg').textContent=`"${nome}" foi adicionado à sua sacola.`;
+  document.getElementById('modal').classList.add('on');
+}
+function closeModal(){document.getElementById('modal').classList.remove('on');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+function enviarContato(e){
+  e.preventDefault();
+  document.getElementById('modal-t').textContent='Mensagem Enviada ✉️';
+  document.getElementById('modal-msg').textContent='Recebemos seu contato! Responderemos em até 24h com muito carinho.';
+  document.getElementById('modal').classList.add('on');
+  e.target.reset();
+}
+function signUp(){
+  const inp=document.querySelector('.nl-input');
+  if(!inp.value||!inp.value.includes('@')){inp.style.borderColor='#e07d92';retur
